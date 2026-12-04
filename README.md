@@ -20,8 +20,8 @@ You.com, Exa, Parallel, Tavily, and Firecrawl.
 | 01_scaffold | Typed package and development tooling | Approved |
 | 02_core | Core contracts and models | Approved |
 | 03_client | Client orchestration | Approved |
-| **04_adapters** | **Provider adapters** | **Current stage — Tavily, Exa and Parallel approved; You.com done, awaiting human review (then Firecrawl)** |
-| 05_hardening | Verification and public documentation | Pending |
+| 04_adapters | Provider adapters | Approved |
+| **05_hardening** | **Verification and public documentation** | **Next** |
 
 ## Install
 

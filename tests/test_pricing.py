@@ -12,8 +12,10 @@ def test_pricing_defaults_and_provenance():
     assert table.you_search.amount == 0.005
     assert table.you_contents_page.amount == 0.001
     assert table.parallel_extract.amount == 0.001
-    assert table.firecrawl_credit.amount is None
-    assert table.firecrawl_credit.verified is False
+    # Hobby pay-as-you-go: 1,000 credits per 5 USD (highest self-serve rate).
+    assert table.firecrawl_credit.amount == 0.005
+    assert table.firecrawl_credit.verified is True
+    assert table.firecrawl_credit.source_url == "https://docs.firecrawl.dev/billing"
     for name in type(table).model_fields:
         rate = getattr(table, name)
         assert rate.source_url.startswith("https://")
