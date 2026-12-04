@@ -34,7 +34,7 @@ Native units are converted with the static table in `src/unified_ai_search/prici
 | Exa | `costDollars.total` (documented as an estimate, not an invoice record) | false |
 | Tavily | `usage.credits` x price table | false |
 | Firecrawl search | `creditsUsed` x price table | false |
-| Firecrawl extract | 1 credit per successfully scraped page x price table | false |
+| Firecrawl extract | 1 credit per returned document (+1 ZDR, +1 per PDF page) x price table | false |
 | Parallel | `usage[]` SKU counts x price table | false |
 | You.com | published prices x request parameters (see `providers/you.md`) | false |
 

@@ -8,6 +8,7 @@ _COLLECTED = date(2026, 9, 27)
 _TAVILY = "https://docs.tavily.com/documentation/api-credits"
 _YOU = "https://you.com/docs/administration/billing"
 _PARALLEL = "https://docs.parallel.ai/getting-started/pricing"
+_FIRECRAWL = "https://docs.firecrawl.dev/billing"
 
 
 class UnitPrice(FrozenModel):
@@ -43,11 +44,6 @@ class PricingTable(FrozenModel):
     parallel_search_basic: UnitPrice = _rate(0.005, "request", _PARALLEL)
     parallel_additional_result: UnitPrice = _rate(0.001, "result", _PARALLEL)
     parallel_extract: UnitPrice = _rate(0.001, "url", _PARALLEL)
-    # UNVERIFIED: stage 04 must determine the applicable Firecrawl credit price.
-    firecrawl_credit: UnitPrice = UnitPrice(
-        amount=None,
-        unit="credit",
-        source_url="https://www.firecrawl.dev/pricing",
-        collected_on=_COLLECTED,
-        verified=False,
-    )
+    # Pay-as-you-go credits are plan-dependent; Hobby's 1,000 per 5 USD is the
+    # highest self-serve rate (Standard 0.0025, Growth 0.002, Scale 0.001).
+    firecrawl_credit: UnitPrice = _rate(0.005, "credit", _FIRECRAWL)

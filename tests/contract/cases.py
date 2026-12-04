@@ -9,6 +9,7 @@ import respx
 from tests.fake_provider import BearerFakeProvider, FakeProvider
 from unified_ai_search.providers.base import SearchProvider
 from unified_ai_search.providers.exa import ExaProvider
+from unified_ai_search.providers.firecrawl import FirecrawlProvider
 from unified_ai_search.providers.parallel import ParallelProvider
 from unified_ai_search.providers.tavily import TavilyProvider
 from unified_ai_search.providers.you import YouProvider
@@ -200,6 +201,43 @@ class YouCase(ContractCase):
         assert router.calls.last.request.headers["X-API-Key"] == key
 
 
+class FirecrawlCase(ContractCase):
+    BASE_URL = "https://api.firecrawl.dev/v2"
+
+    def success(self, router: respx.MockRouter, operation: str) -> None:
+        if operation == "search":
+            body = _fixture("firecrawl", "search.json")
+            body["data"]["web"] = body["data"]["web"][:1]
+            router.post(f"{self.BASE_URL}/search").respond(200, json=body)
+            return
+        ok = _fixture("firecrawl", "scrape.json")
+        failed = _fixture("firecrawl", "scrape.json")
+        failed["data"]["metadata"]["error"] = "Page failed to load"
+        bodies = {"https://example.com": ok, "https://bad.example": failed}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, json=bodies[json.loads(request.content)["url"]])
+
+        router.post(f"{self.BASE_URL}/scrape").mock(side_effect=handler)
+
+    def failure(
+        self, router: respx.MockRouter, status: int, headers: dict[str, str]
+    ) -> None:
+        router.post(f"{self.BASE_URL}/search").respond(
+            status,
+            json={"success": False, "error": "private error body"},
+            headers=headers,
+        )
+
+    def timeout(self, router: respx.MockRouter) -> None:
+        router.post(f"{self.BASE_URL}/search").mock(
+            side_effect=httpx.ReadTimeout("private transport detail")
+        )
+
+    def assert_auth(self, router: respx.MockRouter, key: str) -> None:
+        assert router.calls.last.request.headers["Authorization"] == f"Bearer {key}"
+
+
 def _fixture(provider: str, name: str) -> dict[str, Any]:
     path = Path(__file__).parent.parent / "providers" / provider / "fixtures" / name
     body: dict[str, Any] = json.loads(path.read_text())
@@ -213,4 +251,5 @@ CONTRACT_CASES: dict[type[SearchProvider], ContractCase] = {
     ExaProvider: ExaCase(),
     ParallelProvider: ParallelCase(),
     YouProvider: YouCase(),
+    FirecrawlProvider: FirecrawlCase(),
 }

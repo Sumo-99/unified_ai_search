@@ -1,6 +1,7 @@
 from .enums import Provider
 from .providers.base import HttpSearchProvider
 from .providers.exa import ExaProvider
+from .providers.firecrawl import FirecrawlProvider
 from .providers.parallel import ParallelProvider
 from .providers.tavily import TavilyProvider
 from .providers.you import YouProvider
@@ -11,4 +12,5 @@ PROVIDER_REGISTRY: dict[Provider, type[HttpSearchProvider]] = {
     Provider.EXA: ExaProvider,
     Provider.PARALLEL: ParallelProvider,
     Provider.YOU: YouProvider,
+    Provider.FIRECRAWL: FirecrawlProvider,
 }

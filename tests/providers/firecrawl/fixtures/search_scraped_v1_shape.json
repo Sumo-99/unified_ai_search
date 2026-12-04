@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": [
+    {
+      "title": "Firecrawl - The Ultimate Web Scraping API",
+      "description": "Firecrawl is a powerful web scraping API that turns any website into clean, structured data for AI and analysis.",
+      "url": "https://firecrawl.dev/",
+      "markdown": "# Firecrawl\n\nThe Ultimate Web Scraping API\n\n## Turn any website into clean, structured data\n\nFirecrawl makes it easy to extract data from websites for AI applications, market research, content aggregation, and more...",
+      "links": [
+        "https://firecrawl.dev/pricing",
+        "https://firecrawl.dev/docs",
+        "https://firecrawl.dev/guides"
+      ],
+      "metadata": {
+        "title": "Firecrawl - The Ultimate Web Scraping API",
+        "description": "Firecrawl is a powerful web scraping API that turns any website into clean, structured data for AI and analysis.",
+        "sourceURL": "https://firecrawl.dev/",
+        "statusCode": 200
+      }
+    }
+  ]
+}

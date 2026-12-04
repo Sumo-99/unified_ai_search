@@ -47,7 +47,7 @@ class SearchClient:
 - **Validation** (pydantic): non-empty query, `max_results >= 1`, valid non-empty URLs, no include/exclude overlap. Failure raises `InvalidRequestError` (pydantic error as `__cause__`) before any network call.
 - **Clamping:** `max_results` is clamped to a documented cap only. Tavily 20, Exa 100, Firecrawl 100, each a class constant `MAX_RESULTS_CAP`. Every clamp logs a WARNING. You.com and Parallel pass through.
 - **Provider kwargs:** each provider has static, typed pydantic option models for search and extract (a curated set from its docs, maintained by hand in v1). Matching kwargs are forwarded; unknown names or mismatched types are dropped with a WARNING and the call proceeds. A normalized parameter wins over a colliding native one (WARNING).
-- **Adapter specifics:** Parallel sends `search_queries=[query]`, no `objective` unless the caller passes it. Tavily always sends `include_usage=true`. Firecrawl extract runs concurrent single-URL `/v2/scrape` calls (bounded pool, about 5 workers). You.com and Firecrawl search put only the `web` section in `results`; other sections go to response `extras`.
+- **Adapter specifics:** Parallel sends `search_queries=[query]`, no `objective` unless the caller passes it. Tavily always sends `include_usage=true`. Firecrawl extract runs concurrent single-URL `/v2/scrape` calls (bounded pool, 2 workers by default to fit the Free plan's concurrency limit). You.com and Firecrawl search put only the `web` section in `results`; other sections go to response `extras`.
 
 ## Layout
 ```
