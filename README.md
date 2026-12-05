@@ -3,9 +3,8 @@
 A synchronous Python SDK providing one `search` / `extract` interface over
 You.com, Exa, Parallel, Tavily, and Firecrawl.
 
-**Status: pre-release (0.1.0).** All five adapters are built and pass the shared contract
-suite. Provider facts come from each provider's docs; the opt-in live tests have not yet been
-run against every provider (see [Open facts](#open-facts)).
+**Status: pre-release (0.1.0).** All five adapters are built, pass the shared contract
+suite, and passed the opt-in live tests against the real APIs on 2026-12-05.
 
 ## Table of contents
 
@@ -160,7 +159,7 @@ response bodies are never logged at any level.
 | Tavily | `max_results` is clamped to 20 (WARNING). `TAVILY_API_KEY` is this SDK's convention, not confirmed in Tavily's docs. |
 | Exa | `max_results` is clamped to 100. Cost comes from Exa's own `costDollars.total`, which Exa documents as an estimate. |
 | Parallel | Search returns excerpts only, so `include_content=True` is ignored with a WARNING; use `extract` for full pages. |
-| You.com | Full-page search in the default `blend` mode reports the **upper bound** cost, with both bounds in `detail`. With both domain lists, only `include_domains` is sent (WARNING), because You.com rejects both. |
+| You.com | Extract cannot detect missing pages: a URL that returns 404 comes back as a normal result whose content is the error page. Full-page search in the default `blend` mode reports the **upper bound** cost, with both bounds in `detail`. With both domain lists, only `include_domains` is sent (WARNING), because You.com rejects both. |
 | Firecrawl | `max_results` is clamped to 100. Extract runs one scrape per URL, 2 at a time by default to fit the Free plan; raise it with `extract_workers`. Every returned page costs a credit, including error pages that land in `failed`. Firecrawl's own scrape timeout (60 s) is longer than this SDK's default HTTP timeout (30 s), so pass `timeout=90` for slow pages. With both domain lists, only `include_domains` is sent. |
 
 ## Open facts

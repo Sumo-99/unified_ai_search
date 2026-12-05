@@ -48,4 +48,6 @@ https://you.com/docs/administration/billing.md
 
 Verified 2026-09-27: env var, the full-page request shape, highlights pricing (included), Retry-After on 429, and that news pages count toward full-page billing.
 
-UNVERIFIED: failed-extract shape, whether failed pages are billed, request-ID header, price of deprecated `livecrawl`, a hard `count` limit, account usage beyond `GET https://api.you.com/v1/billing/account_balance` (not used in v1).
+Live run 2026-12-05 (`tests/live`): search and extract passed. A URL that returns HTTP 404 comes back from `/v1/contents` as an ordinary entry whose `markdown` is the error page, with no status field, so the SDK cannot tell it failed and counts it as a result (the other four providers all reported the same URL as failed). Neither the search nor the contents body carries a request ID beyond `metadata.search_uuid` on search.
+
+UNVERIFIED: whether 404 pages are billed (the response cannot show it; compare `account_balance` before and after), a request-ID header, price of deprecated `livecrawl`, a hard `count` limit, account usage beyond `GET https://api.you.com/v1/billing/account_balance` (not used in v1).

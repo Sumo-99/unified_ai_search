@@ -44,4 +44,6 @@ https://docs.tavily.com/documentation/api-credits (prices; $0.008 pay-as-you-go 
 
 Verified 2026-09-27 from the OpenAPI specs above: `Retry-After` format, string variants of `include_raw_content`.
 
-UNVERIFIED: env var name (`TAVILY_API_KEY` is the SDK convention; the docs never name one).
+Live run 2026-12-05 (`tests/live`): search and extract passed with `TAVILY_API_KEY`. A 404 URL lands in `failed_results` as `404 page not found`; extract of one good URL reported 0 credits.
+
+UNVERIFIED: env var name in Tavily's own docs (`TAVILY_API_KEY` is the SDK convention and works; the docs never name one).

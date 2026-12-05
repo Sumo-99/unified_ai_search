@@ -16,9 +16,8 @@
 - The README restates the per-provider caveats and error table for public readers. When an adapter's behavior changes, update its fact sheet first, then the README row.
 
 ## Open facts to settle with `live` tests
-Run `uv run pytest -m live -s` with keys set (see `tests/live/CONTEXT.md`); the output prints what each item below needs. Not yet run as of stage 05.
-- Real response payloads and headers for all five providers (all facts so far come from docs and specs).
-- You.com: failed-extract shape, whether failed pages are billed, request-ID header.
-- Firecrawl: credit price in dollars, whether `/v2/scrape` returns `creditsUsed` or an ID, per-URL failure shape.
-- Tavily: canonical env var name.
+Run `uv run pytest -m live -s` with keys set (see `tests/live/CONTEXT.md`). First run 2026-12-05: all 10 passed; results are recorded in each fact sheet.
+- Settled: real payload shapes for all five; per-URL failure shapes for all five; Firecrawl search returns `creditsUsed`, scrape returns no ID; `TAVILY_API_KEY` works.
+- You.com: a 404 page comes back as normal content with no status, so it counts as a result, not a failure. Decide whether to detect error pages (for example by title) or document it. Whether such pages are billed is still open (needs an `account_balance` diff).
+- Firecrawl: dollars per credit depends on the plan; the table keeps the Hobby pay-as-you-go rate.
 - Retry-After behavior on 429 for every provider except Tavily (documented header).

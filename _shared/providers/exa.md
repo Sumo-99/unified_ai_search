@@ -44,4 +44,6 @@ https://raw.githubusercontent.com/exa-labs/openapi-spec/master/exa-openapi-spec.
 
 Verified 2026-09-27: env var, default `type`, contents text options (no markdown or html names), `costDollars` is an estimate.
 
+Live run 2026-12-05 (`tests/live`): search and extract passed; `x-request-id` is not needed because the body carries `requestId`. A 404 URL lands in `statuses` as `CRAWL_NOT_FOUND` (HTTP 404) and in `failed`.
+
 UNVERIFIED: `Retry-After` on 429 (undocumented; the base parses it if present), account usage path (not used in v1).

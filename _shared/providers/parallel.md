@@ -44,4 +44,6 @@ https://docs.parallel.ai/llms-full.txt (quickstart sample responses, SKU names, 
 
 Verified 2026-09-27: env var, `mode` default `advanced`, `full_content` location, prices.
 
+Live run 2026-12-05 (`tests/live`): search and extract passed with `x-api-key`. A 404 URL lands in `errors[]` as `http_error` (HTTP 404) and in `failed`.
+
 UNVERIFIED: Bearer auth, 429 body and Retry-After, request-ID header, account usage endpoint, max `max_results`, full SKU list (for example a full-content SKU), whether additional results are billed on returned or requested count.

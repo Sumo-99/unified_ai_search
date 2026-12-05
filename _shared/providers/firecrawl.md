@@ -46,4 +46,6 @@ https://docs.firecrawl.dev/api-reference/errors.md
 
 Verified 2026-09-27: credit price (plan-dependent, reference chosen), string `formats`, no cost or ID on scrape, failed-page billing, `Retry-After` on 429.
 
+Live run 2026-12-05 (`tests/live`): search and extract passed. Search with content for 3 results returned `creditsUsed: 4`. A 404 URL comes back as a captured document and lands in `failed` as `Not Found`, billed 1 credit per the docs. The scrape body carries no request ID.
+
 UNVERIFIED: env var name on the API pages, whether `highlights: true` changes `description` or costs extra, whether a PDF page count is billed on top of the base credit exactly as documented.
