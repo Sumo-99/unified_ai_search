@@ -1,0 +1,470 @@
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e2e2de;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --accent: #257de0;
+  --bad: #c8312f;
+  --good: #0f7b24;
+  --warn: #a36b00;
+  /* Categorical slots, fixed order: tavily, exa, parallel, you, firecrawl */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-8: #ec4647;
+  /* Sequential blue for the overlap heatmap: light -> dark */
+  --seq-lo: #cce3fd;
+  --seq-hi: #1757ac;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--surface-0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #121212;
+    --surface-1: #191919;
+    --border: #2e2e2e;
+    --grid: #262626;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --accent: #338ced;
+    --bad: #eb6263;
+    --good: #3cc05a;
+    --warn: #e0a42a;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-8: #eb6263;
+    --seq-lo: #1b2a3d;
+    --seq-hi: #519ced;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+h2 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.app {
+  min-height: 100vh;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 24px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+.tab {
+  border: 0;
+  background: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.tab:hover {
+  background: var(--surface-0);
+}
+.tab.active {
+  color: var(--text-primary);
+  background: var(--surface-0);
+  font-weight: 600;
+}
+.budget {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+main {
+  padding: 20px 24px 48px;
+}
+.notice {
+  margin: 12px 24px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warn);
+  background: var(--surface-1);
+  border-radius: 6px;
+}
+.error {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--bad);
+  background: var(--surface-1);
+  border-radius: 6px;
+}
+.muted {
+  color: var(--text-secondary);
+}
+.small {
+  font-size: 12px;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.empty {
+  color: var(--text-secondary);
+  margin: 32px 0;
+}
+
+/* Compare */
+.searchbar {
+  display: flex;
+  gap: 8px;
+}
+.searchbar .query {
+  flex: 1;
+  min-width: 0;
+}
+input,
+select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+button.primary {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.runmeta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0 10px;
+  flex-wrap: wrap;
+}
+.chip {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(240px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.columns.stale {
+  opacity: 0.5;
+}
+.col {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+}
+.colhead {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.colname {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+.colname .swatch {
+  margin-right: 0;
+}
+.status {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.status-ok {
+  color: var(--good);
+}
+.status-error {
+  color: var(--bad);
+}
+.status-skipped,
+.status-unavailable {
+  color: var(--text-secondary);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 8px 0 0;
+}
+.metrics dt {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.metrics dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tag {
+  font-size: 10px;
+  margin-left: 4px;
+  color: var(--good);
+}
+.colerror {
+  padding: 12px;
+  color: var(--text-secondary);
+}
+.errclass {
+  color: var(--bad);
+  font-weight: 600;
+}
+.errmsg {
+  font-size: 12px;
+  margin-top: 4px;
+  word-break: break-word;
+}
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.results li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--grid);
+}
+.results li:last-child {
+  border-bottom: 0;
+}
+.rtitle {
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rdomain {
+  font-size: 12px;
+  color: var(--good);
+}
+.rsnippet {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Dashboard */
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tile,
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.card {
+  margin: 0 0 12px;
+}
+.tilelabel {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.tilevalue {
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+}
+.charts .card {
+  margin: 0 0 12px;
+}
+figcaption p {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart .axis {
+  stroke: var(--border);
+}
+.chart .label {
+  font-size: 12px;
+  fill: var(--text-primary);
+}
+.chart .value {
+  font-size: 11.5px;
+  fill: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.chart .hit {
+  fill: transparent;
+}
+.chart .mark:hover .hit {
+  fill: var(--grid);
+}
+.chart .dot {
+  stroke: var(--surface-1);
+  stroke-width: 2;
+}
+.tablewrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-1);
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--grid);
+  vertical-align: top;
+}
+.table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.table .num {
+  text-align: right;
+}
+.table .bad {
+  color: var(--bad);
+}
+.table tr.clickable {
+  cursor: pointer;
+}
+.table tr.clickable:hover td {
+  background: var(--surface-0);
+}
+.matrix {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.matrix th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  text-align: right;
+}
+.matrix thead th {
+  text-align: center;
+}
+.matrix td {
+  width: 88px;
+  height: 36px;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 12.5px;
+  background: color-mix(
+    in oklab,
+    var(--seq-hi) calc(var(--level) * 1%),
+    var(--seq-lo)
+  );
+  color: var(--text-primary);
+}
+.matrix td.hi {
+  color: #fff;
+}
+.matrix td.diag {
+  background: transparent;
+}
+.matrix td.none {
+  background: var(--grid);
+  color: var(--text-secondary);
+}

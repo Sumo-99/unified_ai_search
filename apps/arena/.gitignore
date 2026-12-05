@@ -1,0 +1,4 @@
+# Local arena data: every run, with raw provider responses
+*.db
+*.db-shm
+*.db-wal
