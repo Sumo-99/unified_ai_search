@@ -1,3 +1,5 @@
+import inspect
+from collections.abc import Mapping
 from types import TracebackType
 from typing import Any
 
@@ -20,13 +22,18 @@ class SearchClient:
         api_key: str | None = None,
         timeout: float = 30.0,
         pricing: PricingTable | None = None,
+        provider_options: Mapping[str, Any] | None = None,
     ) -> None:
+        """`provider_options` are adapter constructor settings, such as
+        Firecrawl's `extract_workers`; unknown names raise `ValueError`."""
         self.provider = _coerce_provider(provider)
         strategy_type = PROVIDER_REGISTRY.get(self.provider)
         if strategy_type is None:
             raise ValueError(f"{self.provider.value}: no registered adapter")
+        options = dict(provider_options or {})
+        _check_provider_options(self.provider, strategy_type, options)
         self._strategy: HttpSearchProvider = strategy_type(
-            api_key=api_key, timeout=timeout, pricing=pricing
+            api_key=api_key, timeout=timeout, pricing=pricing, **options
         )
 
     def search(
@@ -94,6 +101,26 @@ class SearchClient:
         traceback: TracebackType | None,
     ) -> None:
         self.close()
+
+
+def _check_provider_options(
+    provider: Provider, strategy_type: type[Any], options: dict[str, Any]
+) -> None:
+    parameters = inspect.signature(strategy_type.__init__).parameters
+    base = {"self", "api_key", "timeout", "pricing"}
+    accepted = {
+        name
+        for name, param in parameters.items()
+        if name not in base
+        and param.kind in (param.KEYWORD_ONLY, param.POSITIONAL_OR_KEYWORD)
+    }
+    unknown = sorted(set(options) - accepted)
+    if unknown:
+        allowed = ", ".join(sorted(accepted)) or "none"
+        raise ValueError(
+            f"{provider.value} does not accept provider option(s) "
+            f"{', '.join(unknown)}; accepted: {allowed}"
+        )
 
 
 def _coerce_provider(value: Provider | str) -> Provider:

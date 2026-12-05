@@ -30,7 +30,8 @@ class SearchProvider(Searcher, Extractor, ABC): ...
 
 class SearchClient:
     def __init__(self, provider: Provider | str, api_key: str | None = None,
-                 timeout: float = 30.0, pricing: PricingTable | None = None): ...
+                 timeout: float = 30.0, pricing: PricingTable | None = None,
+                 provider_options: Mapping[str, Any] | None = None): ...
     def search(self, query: str, *, max_results: int = 10, include_domains=None,
                exclude_domains=None, include_content: bool = False, **provider_kwargs) -> SearchResponse: ...
     def extract(self, urls: list[str], **provider_kwargs) -> ExtractResponse: ...
@@ -38,6 +39,7 @@ class SearchClient:
 ```
 
 - The client coerces string or enum (unknown value: `ValueError`), looks the class up in the registry and builds the strategy itself. Nothing is injected.
+- `provider_options` passes adapter constructor settings through (today only Firecrawl's `extract_workers`). The client checks names against the adapter's `__init__` and raises `ValueError` for any it does not accept.
 - **Key resolution, fail fast at construction:** explicit `api_key=` wins over the env var, else `MissingAPIKeyError` naming the provider and the env var. Env vars: `YDC_API_KEY`, `EXA_API_KEY`, `PARALLEL_API_KEY`, `TAVILY_API_KEY` (SDK convention, not confirmed in Tavily's docs), `FIRECRAWL_API_KEY`.
 - `HttpSearchProvider` builds one `httpx.Client` per provider: `Timeout(30.0, connect=5.0)`, `base_url`, auth header. It owns closing it. `_build_http_client` is the seam for a shared pool later.
 - `SearchClient.extract()` checks `isinstance(strategy, Extractor)`, else `UnsupportedOperationError`. All five support extract today; the check is future-proofing.
