@@ -1,0 +1,40 @@
+[project]
+name = "search-arena"
+version = "0.1.0"
+description = "Blind side-by-side arena and leaderboard for the unified-ai-search providers."
+requires-python = ">=3.10"
+dependencies = [
+    "unified-ai-search",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+arena-batch = "arena.cli:main"
+
+[tool.uv.sources]
+unified-ai-search = { path = "../../..", editable = true }
+
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff", "mypy"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["arena"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
