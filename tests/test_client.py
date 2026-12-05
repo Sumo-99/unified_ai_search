@@ -136,6 +136,21 @@ def test_timeout_and_pricing_reach_the_strategy(register):
         assert client._strategy.pricing is pricing
 
 
+def test_provider_options_reach_the_strategy(monkeypatch):
+    from unified_ai_search.providers.firecrawl import FirecrawlProvider
+
+    monkeypatch.setitem(PROVIDER_REGISTRY, Provider.FIRECRAWL, FirecrawlProvider)
+    with SearchClient(
+        "firecrawl", api_key=KEY, provider_options={"extract_workers": 5}
+    ) as client:
+        assert client._strategy.extract_workers == 5
+
+
+def test_unknown_provider_option_raises_value_error(register):
+    with pytest.raises(ValueError, match="exa does not accept provider option"):
+        SearchClient("exa", api_key=KEY, provider_options={"extract_workers": 5})
+
+
 # Validation
 
 

@@ -1,5 +1,6 @@
 import logging
 
+import httpx
 import pytest
 
 from tests.contract.cases import CONTRACT_CASES
@@ -10,6 +11,7 @@ from unified_ai_search.errors import (
     ProviderAPIError,
     ProviderTimeoutError,
     RateLimitError,
+    SearchSDKError,
 )
 from unified_ai_search.models import (
     ExtractRequest,
@@ -123,3 +125,29 @@ def test_timeout_mapping(provider, case, respx_mock):
     case.timeout(respx_mock)
     with pytest.raises(ProviderTimeoutError):
         provider.search(SearchRequest(query="q"))
+
+
+TRANSPORT_FAILURES = [
+    httpx.ConnectError("boom"),
+    httpx.ReadTimeout("slow"),
+    httpx.RemoteProtocolError("bad frame"),
+]
+
+
+@pytest.mark.parametrize("operation", ["search", "extract"])
+@pytest.mark.parametrize("failure", TRANSPORT_FAILURES, ids=lambda e: type(e).__name__)
+def test_no_httpx_exception_escapes(provider, respx_mock, caplog, operation, failure):
+    respx_mock.route().mock(side_effect=failure)
+    with caplog.at_level(logging.DEBUG, logger="unified_ai_search"):
+        try:
+            if operation == "search":
+                provider.search(SearchRequest(query="q"))
+            else:
+                # Pooled extractors may report per-URL failures instead of raising.
+                response = provider.extract(ExtractRequest(urls=["https://a.example"]))
+                assert [f.url for f in response.failed] == ["https://a.example"]
+        except httpx.HTTPError as exc:  # pragma: no cover - the failure being guarded
+            pytest.fail(f"httpx exception escaped: {exc!r}")
+        except SearchSDKError as exc:
+            assert "contract-test-key" not in str(exc)
+    assert "contract-test-key" not in caplog.text
